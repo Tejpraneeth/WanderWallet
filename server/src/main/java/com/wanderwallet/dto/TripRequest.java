@@ -11,3 +11,4 @@ public class TripRequest {
     private Integer days;
     private Double budget;
 }
+

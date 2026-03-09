@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * Trip management controller.
@@ -113,8 +114,57 @@ public class TripController {
         return tripRepository.findByIdAndUserId(id, user.getId())
                 .map(trip -> {
                     tripRepository.delete(trip);
-                    return ResponseEntity.ok(Map.of("message", "Trip deleted successfully"));
+                    return ResponseEntity.ok(Map.of("message", "Trip deleted successfully", "tripId", id));
                 })
-                .orElse(ResponseEntity.notFound().build());
+                .orElse(ResponseEntity.status(404).body(Map.of("error", "Trip not found")));
+    }
+
+    /**
+     * Edit an existing trip by regenerating the itinerary with new parameters.
+     * Updates destination, days, budget, and regenerates the AI-powered itinerary.
+     */
+    @PutMapping("/{id}")
+    public ResponseEntity<?> editTrip(@PathVariable String id,
+                                      @RequestBody TripRequest request,
+                                      @AuthenticationPrincipal UserDetails userDetails) {
+        try {
+            // Resolve the authenticated user's ID from MongoDB
+            User user = userRepository.findByUsername(userDetails.getUsername())
+                    .orElseThrow(() -> new RuntimeException("User not found"));
+
+            // Find the trip belonging to this user
+            Optional<Trip> tripOptional = tripRepository.findByIdAndUserId(id, user.getId());
+
+            if (tripOptional.isEmpty()) {
+                return ResponseEntity.status(404).body(Map.of("error", "Trip not found"));
+            }
+
+            Trip existingTrip = tripOptional.get();
+
+            try {
+                // Call the AI service to regenerate the itinerary with new parameters
+                ItineraryData updatedItinerary = aiTravelPlannerService.generateTrip(
+                        request.getDestination(),
+                        request.getDays(),
+                        request.getBudget()
+                );
+
+                // Update the trip with new values
+                existingTrip.setDestination(request.getDestination());
+                existingTrip.setTotalBudget(request.getBudget());
+                existingTrip.setDays(request.getDays());
+                existingTrip.setItineraryData(updatedItinerary);
+
+                Trip updatedTrip = tripRepository.save(existingTrip);
+                return ResponseEntity.ok(updatedTrip);
+            } catch (Exception innerException) {
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                        .body(Map.of("error", innerException.getMessage()));
+            }
+
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", e.getMessage()));
+        }
     }
 }

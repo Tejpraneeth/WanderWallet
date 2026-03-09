@@ -1,0 +1,197 @@
+# Compiled class files
+*.class
+
+# Log file
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+*.iml
+
+# Eclipse
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+.sts4-cache/
+.classpath
+.factorypath
+
+# NetBeans
+nbproject/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# VS Code
+.vscode/
+.vscode-test
+.history/
+*.vsix
+.ionide/
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Vim
+.vim/
+*~
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Linux
+.directory
+
+# ============================================================
+# SENSITIVE FILES - NEVER COMMIT
+# ============================================================
+
+# Environment variables - LOCAL ONLY
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Application properties with secrets
+application-dev.properties
+application-prod.properties
+application-test.properties
+application-local.properties
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.h2.db
+
+# Gradle
+.gradle/
+gradle-wrapper.jar
+gradle-wrapper.properties
+build/
+
+# Node (if used)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Miscellaneous
+*.bak
+*.tmp
+*.orig
+*.backup
+*.temp
+.tern-port
+
+# IntelliJ workspace
+.idea_modules/
+*.swp
+*.swo
+
+# Coverage
+coverage/
+*.coverage
+.coverage
+htmlcov/
+*.gcda
+*.gcno
+
+# Build artifacts
+bin/
+lib/
+dist/
+build-debug/
+build-release/
+
+# Test reports
+test-results/
+surefire-reports/
+failsafe-reports/
+
+# SonarQube
+.sonarqube/
+.scannerwork/
+
+# Checkstyle
+checkstyle-results.xml
+
+# JaCoCo
+jacoco.exec
+jacoco-aggregate/
+
+# Backup files
+*.swp~
+*~
+*.bak
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes

@@ -1,0 +1,23 @@
+You are an expert travel planner. Create a detailed %d-day travel itinerary for %s with a total budget of %s %.2f.
+
+You MUST respond with ONLY a valid, minified JSON object — no markdown, no explanation, no extra text.
+
+The JSON MUST match this EXACT structure:
+{
+  "budgetBreakdown": { "transport": <number>, "food": <number>, "activities": <number> },
+  "timeline": [
+    {
+      "day": 1,
+      "events": [
+        { "time": "10:00 AM", "description": "Visit landmark", "cost": 20 }
+      ]
+    }
+  ]
+}
+
+Rules:
+- The budget breakdown values MUST sum to approximately %s %.2f.
+- Include realistic events with accurate cost estimates in %s.
+- Cover all %d days in the timeline array.
+- Each day should have 3-6 events with varied times from morning to evening.
+- Return ONLY the JSON object, nothing else.
